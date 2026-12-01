@@ -20,14 +20,14 @@ services:
       retries: 30
 
   redis:
-    image: redis:7.4.11-alpine
+    image: redis:7.4.12-alpine
     healthcheck:
       test: ['CMD', 'redis-cli', 'ping']
       interval: 2s
       retries: 30
 
   s3:
-    image: chrislusf/seaweedfs:4.50
+    image: chrislusf/seaweedfs:4.54
     environment: *s3-credentials
     entrypoint: ['/bin/sh', '-c']
     command:
@@ -42,7 +42,7 @@ services:
 
   # Bucket créé une fois le maître SeaweedFS prêt (il peut refuser les premières secondes).
   s3-init:
-    image: chrislusf/seaweedfs:4.50
+    image: chrislusf/seaweedfs:4.54
     depends_on:
       s3:
         condition: service_healthy
