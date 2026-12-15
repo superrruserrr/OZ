@@ -5,8 +5,10 @@ import { Badge, Button, Callout } from '@oz/ui';
 import { useFormatter, useTranslations } from 'next-intl';
 import { useState } from 'react';
 import {
+  cancelChildDeletion,
   cancelDeletion,
   exportDownloadUrl,
+  requestChildDeletion,
   requestDeletion,
   requestExport,
   type EspaceFailure,
@@ -93,12 +95,16 @@ export function ExportPanel({
 export function DeletionPanel({
   initial,
   lead,
+  child,
 }: {
   readonly initial: AccountDeletionOutput | null;
   /** Texte d'introduction propre à l'espace (tuteur, lot 1.7d) ; sinon celui du joueur. */
   readonly lead?: string;
+  /** Fiche d'un enfant supprimée par son tuteur (lot 1.7d) ; sinon le compte connecté. */
+  readonly child?: { readonly ozId: string; readonly firstName: string };
 }) {
   const t = useTranslations('espace.data.deletion');
+  const kid = useTranslations('guardian.child.deletion');
   const format = useFormatter();
   const [pending, setPending] = useState(initial);
   const [failure, setFailure] = useState<EspaceFailure | null>(null);
@@ -110,8 +116,10 @@ export function DeletionPanel({
       className="flex flex-col gap-4 rounded-2xl border border-oz-border bg-oz-surface-1 p-5 sm:p-6"
       data-testid="espace-deletion"
     >
-      <h2 className="text-xl font-medium">{t('title')}</h2>
-      <p className="text-oz-text-muted">{lead ?? t('lead')}</p>
+      <h2 className="text-xl font-medium break-words">
+        {child ? kid('title', { firstName: child.firstName }) : t('title')}
+      </h2>
+      <p className="text-oz-text-muted">{child ? kid('lead') : (lead ?? t('lead'))}</p>
       <EspaceError failure={failure} testId="espace-deletion-error" />
       <div aria-live="polite">
         {notice ? <Callout testId="espace-deletion-cancelled">{t('cancelled')}</Callout> : null}
@@ -119,8 +127,9 @@ export function DeletionPanel({
       {pending !== null ? (
         <>
           <Callout testId="espace-deletion-pending">
-            {t('pending', { date: format.dateTime(new Date(pending.scheduledFor), day) })}{' '}
-            {t('signedOut')}
+            {t('pending', { date: format.dateTime(new Date(pending.scheduledFor), day) })}
+            {/* Le tuteur garde ses sessions : seule la suppression de son propre compte les ferme. */}
+            {child ? null : <> {t('signedOut')}</>}
           </Callout>
           <Button
             type="button"
@@ -130,16 +139,18 @@ export function DeletionPanel({
             data-testid="espace-deletion-cancel"
             onClick={() => {
               setCancelling(true);
-              void call(cancelDeletion).then((result) => {
-                setCancelling(false);
-                if (result.ok) {
-                  setPending(null);
-                  setFailure(null);
-                  setNotice(true);
-                } else {
-                  setFailure(result);
-                }
-              });
+              void call(() => (child ? cancelChildDeletion(child.ozId) : cancelDeletion())).then(
+                (result) => {
+                  setCancelling(false);
+                  if (result.ok) {
+                    setPending(null);
+                    setFailure(null);
+                    setNotice(true);
+                  } else {
+                    setFailure(result);
+                  }
+                },
+              );
             }}
           >
             {t('cancel')}
@@ -161,11 +172,13 @@ export function DeletionPanel({
                   setAgreed(event.currentTarget.checked);
                 }}
               />
-              {t('confirm')}
+              {child ? kid('confirm') : t('confirm')}
             </label>
           }
           onSubmit={async (input) => {
-            const result = await call(() => requestDeletion(input));
+            const result = await call(() =>
+              child ? requestChildDeletion(child.ozId, input) : requestDeletion(input),
+            );
             if (result.ok) {
               setPending(result.pending);
               setFailure(null);

@@ -81,6 +81,9 @@ describe('tableau de bord du tuteur (lot 1.7d)', () => {
     expect(within(at(3)).getByRole('link').getAttribute('href')).toBe(
       '/tuteur/accords/OZ-CM-26-7K4M9Q-M',
     );
+    expect(within(at(4)).getByRole('link').getAttribute('href')).toBe(
+      '/tuteur/enfants/OZ-CM-26-8P2R4T-M',
+    );
     expect(document.body.textContent).toContain('Abena Paul');
     // Aucun libellé « vérifié » sur l'enfant ou le tuteur (ADR-013).
     for (const step of steps) expect(step.textContent).not.toMatch(/vérifié/i);

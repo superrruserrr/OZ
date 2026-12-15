@@ -279,6 +279,24 @@ test('E2E n° 2 : mineur → tuteur → justificatif → accord → publication 
       tutor.getByTestId(publication).getByTestId('badge-consent-inactive'),
     ).toBeVisible();
 
+    // 8 bis. Fiche de l'enfant (lot 1.7d) : suppression programmée, ré-authentifiée, puis annulée.
+    await tutor.goto('/tuteur/enfants');
+    await tutor.getByTestId('guardian-child-manage').click();
+    await expect(tutor).toHaveURL(/\/tuteur\/enfants\/OZ-CM-/);
+    await expect(tutor.getByTestId('guardian-child-page')).toContainText('Awa');
+    await audit(tutor);
+    await tutor.getByTestId('espace-deletion-agree').check();
+    await tutor.getByTestId('espace-deletion-password').fill(password);
+    await tutor.getByTestId('espace-deletion-submit').click();
+    await expect(tutor.getByTestId('espace-deletion-pending')).toBeVisible();
+    await audit(tutor);
+    await tutor.getByTestId('espace-deletion-cancel').click();
+    await expect(tutor.getByTestId('espace-deletion-cancelled')).toBeVisible();
+    // Une fiche hors de ses droits : page introuvable, rien n'est révélé.
+    await tutor.goto('/tuteur/enfants/OZ-CM-26-ZZZZZZ-M');
+    await expect(tutor.getByTestId('guardian-child-page')).toHaveCount(0);
+    await expect(tutor.getByTestId('espace-deletion')).toHaveCount(0);
+
     // 9. C6 : un autre administrateur retire le lien ; le tuteur perd l'enfant, l'enfant réinvite.
     const second = await admin(db);
     const revoked = await second.api.post(
