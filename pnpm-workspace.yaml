@@ -39,6 +39,11 @@ overrides:
   deepmerge-ts: ^8.0.2
   # GHSA-7589-6fvf-x4pw (high, ReDoS), tiré par prisma > @prisma/config : version corrigée.
   effect: ^3.22.1
+  # GHSA-ghv9-86vm-4v8m (critical), GHSA-m6qr-m48x-3xhh et GHSA-w3gc-668g-rf8f (high), injection de
+  # commande sous Windows : tiré par testcontainers > archiver > glob (outillage de test seulement).
+  cross-spawn@7: ^7.1.1
+  # GHSA-37g9-w4hg-h9qr (high, déni de service), tiré par @vitest/browser (outillage de test seulement).
+  ws@8: ^8.23.0
 
 # Avis ignorés par `pnpm audit`, nommément et temporairement (DEBT D-136, autorisé par Gaëtan Wassu le
 # 2026-11-17) : GHSA-fc5q-39xc-vjpf (picomatch <= 4.0.7, déni de service par expression, high), sans
