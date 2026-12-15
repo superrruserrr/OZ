@@ -21,3 +21,15 @@ export async function readDeletionStatus(): Promise<AccountDeletionOutput | null
   const out = accountDeletionStatusOutputSchema.safeParse(result.data);
   return out.success ? out.data.pending : undefined;
 }
+
+/** Suppression programmée de la fiche d'un enfant (lot 1.7d) ; `undefined` : illisible ou hors droits. */
+export async function readChildDeletionStatus(
+  ozId: string,
+): Promise<AccountDeletionOutput | null | undefined> {
+  const result = await signupFetch(`/players/${encodeURIComponent(ozId)}/deletion`, {
+    method: 'GET',
+  });
+  if (result === null || !result.ok) return undefined;
+  const out = accountDeletionStatusOutputSchema.safeParse(result.data);
+  return out.success ? out.data.pending : undefined;
+}

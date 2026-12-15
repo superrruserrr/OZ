@@ -36,6 +36,7 @@ export type EspaceErrorKey =
   | 'session'
   | 'locked'
   | 'forbidden'
+  | 'childNotFound'
   | 'unavailable';
 
 export type EspaceFailure = {
@@ -143,5 +144,40 @@ export async function requestDeletion(
 export async function cancelDeletion(): Promise<{ readonly ok: true } | EspaceFailure> {
   const result = await signupFetch('/account/deletion', { method: 'DELETE' });
   if (result === null || !result.ok) return fromApi(result);
+  return { ok: true };
+}
+
+/*
+ * Suppression de la fiche d'un enfant par son tuteur (lot 1.7d, EX-118 n° 3) : même ré-authentification
+ * et même délai de 30 jours que pour un compte. L'API répond 404 sans droit sur la fiche : rien n'est
+ * révélé de son existence.
+ */
+function fromChildApi(result: Extract<ApiResult, { ok: false }> | null): EspaceFailure {
+  return result?.code === 'NOT_FOUND' ? failure('childNotFound') : fromApi(result);
+}
+
+export async function requestChildDeletion(
+  ozId: unknown,
+  input: unknown,
+): Promise<{ readonly ok: true; readonly pending: AccountDeletionOutput } | EspaceFailure> {
+  const id = ozIdSchema.safeParse(ozId);
+  const parsed = accountDeletionRequestInputSchema.safeParse(input);
+  if (!id.success || !parsed.success) return failure('invalid');
+  const result = await signupFetch(`/players/${id.data}/deletion`, {
+    method: 'POST',
+    body: parsed.data,
+  });
+  if (result === null || !result.ok) return fromChildApi(result);
+  const out = accountDeletionOutputSchema.safeParse(result.data);
+  return out.success ? { ok: true, pending: out.data } : failure('unavailable');
+}
+
+export async function cancelChildDeletion(
+  ozId: unknown,
+): Promise<{ readonly ok: true } | EspaceFailure> {
+  const id = ozIdSchema.safeParse(ozId);
+  if (!id.success) return failure('invalid');
+  const result = await signupFetch(`/players/${id.data}/deletion`, { method: 'DELETE' });
+  if (result === null || !result.ok) return fromChildApi(result);
   return { ok: true };
 }

@@ -12,10 +12,10 @@ export function summarize(items: readonly GuardianChild[]) {
   };
 }
 
-type Action = 'deposit' | 'redeposit' | 'consent';
+type Action = 'deposit' | 'redeposit' | 'consent' | 'done';
 type NextStep =
   | { readonly step: Action; readonly href: string }
-  | { readonly step: 'review' | 'done'; readonly href: null };
+  | { readonly step: 'review'; readonly href: null };
 
 function nextStep(child: GuardianChild): NextStep {
   switch (child.linkStatus) {
@@ -28,7 +28,7 @@ function nextStep(child: GuardianChild): NextStep {
     case 'approved':
       if (child.ozId === null) return { step: 'review', href: null };
       return child.published
-        ? { step: 'done', href: null }
+        ? { step: 'done', href: `/tuteur/enfants/${child.ozId}` }
         : { step: 'consent', href: `/tuteur/accords/${child.ozId}` };
   }
 }

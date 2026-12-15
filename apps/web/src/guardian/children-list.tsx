@@ -71,6 +71,15 @@ export async function ChildrenList({
               ) : null}
               {child.linkStatus === 'approved' && child.ozId !== null ? (
                 <Link
+                  href={`/tuteur/enfants/${child.ozId}`}
+                  data-testid="guardian-child-manage"
+                  className="inline-flex min-h-11 items-center font-medium underline"
+                >
+                  {t('manage')}
+                </Link>
+              ) : null}
+              {child.linkStatus === 'approved' && child.ozId !== null ? (
+                <Link
                   href={`/tuteur/accords/${child.ozId}`}
                   data-testid="guardian-child-consent"
                   className="inline-flex min-h-11 items-center font-medium underline"

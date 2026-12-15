@@ -798,7 +798,8 @@
       "deposit": "Upload the proof",
       "consent": "Manage my consents",
       "publishHint": "The profile will be published once you give your publication consent.",
-      "kicker": "Guardian space"
+      "kicker": "Guardian space",
+      "manage": "Manage profile"
     },
     "link": {
       "title": "Proof of relationship",
@@ -892,7 +893,8 @@
           "action": "Give my consent"
         },
         "done": {
-          "text": "Profile published. Nothing to do for now."
+          "text": "Profile published. Nothing to do for now.",
+          "action": "Manage profile"
         }
       }
     },
@@ -906,6 +908,20 @@
       "unavailable": "Status temporarily unreadable. Please try again in a few minutes.",
       "exportLead": "You receive an archive of all your data, including the profiles of children whose link OZ has approved. One request per 24 hours; the archive stays available for 7 days.",
       "deletionLead": "Your guardian account is deleted 30 days after the request; you can cancel until then. Your children’s profiles are not deleted by this request."
+    },
+    "child": {
+      "deletion": {
+        "title": "Delete {firstName}’s profile",
+        "lead": "The profile is hidden at once, then deleted 30 days after the request, together with the child’s account if there is one. You can cancel until then. You and the child are notified by email.",
+        "confirm": "I understand that deleting the profile becomes final after 30 days."
+      },
+      "kicker": "Guardian space",
+      "lead": "Link status, publication, your consents and profile deletion.",
+      "consents": "Active consents",
+      "noConsent": "No active consent.",
+      "manageConsents": "Give or withdraw a consent",
+      "back": "Back to my children",
+      "unavailable": "Deletion status is temporarily unreadable. Please try again in a few minutes."
     }
   },
   "dashboard": {
@@ -1067,7 +1083,8 @@
       "session": "Your session has expired. Reload the page.",
       "unavailable": "Service temporarily unavailable. Try again in a few minutes.",
       "locked": "First name, last name and nationality can no longer change: identity under review or verified.",
-      "forbidden": "Your profile is edited by your legal guardian."
+      "forbidden": "Your profile is edited by your legal guardian.",
+      "childNotFound": "Profile not found or outside your rights."
     },
     "profile": {
       "title": "My profile",

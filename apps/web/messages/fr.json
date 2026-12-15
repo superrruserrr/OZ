@@ -798,7 +798,8 @@
       "deposit": "Déposer le justificatif",
       "consent": "Gérer mes accords",
       "publishHint": "La fiche sera publiée quand vous aurez donné l’accord de publication.",
-      "kicker": "Espace tuteur"
+      "kicker": "Espace tuteur",
+      "manage": "Gérer la fiche"
     },
     "link": {
       "title": "Justificatif de lien",
@@ -892,7 +893,8 @@
           "action": "Donner mon accord"
         },
         "done": {
-          "text": "Fiche publiée. Rien à faire pour l’instant."
+          "text": "Fiche publiée. Rien à faire pour l’instant.",
+          "action": "Gérer la fiche"
         }
       }
     },
@@ -906,6 +908,20 @@
       "unavailable": "Suivi momentanément illisible. Réessayez dans quelques minutes.",
       "exportLead": "Vous recevez une archive de toutes vos données, avec les fiches des enfants dont le lien est validé par OZ. Une demande par 24 heures ; l’archive reste disponible 7 jours.",
       "deletionLead": "Votre compte de tuteur est supprimé 30 jours après la demande ; vous pouvez annuler d’ici là. Les fiches de vos enfants ne sont pas supprimées par cette demande."
+    },
+    "child": {
+      "deletion": {
+        "title": "Supprimer la fiche de {firstName}",
+        "lead": "La fiche est masquée tout de suite, puis supprimée 30 jours après la demande, avec le compte de l’enfant s’il en a un. Vous pouvez annuler d’ici là. Vous et l’enfant êtes prévenus par email.",
+        "confirm": "Je comprends que la suppression de la fiche devient définitive après 30 jours."
+      },
+      "kicker": "Espace tuteur",
+      "lead": "L’état du lien, la publication, vos accords et la suppression de la fiche.",
+      "consents": "Accords actifs",
+      "noConsent": "Aucun accord actif.",
+      "manageConsents": "Donner ou retirer un accord",
+      "back": "Retour à mes enfants",
+      "unavailable": "Le suivi de la suppression est momentanément illisible. Réessayez dans quelques minutes."
     }
   },
   "dashboard": {
@@ -1067,7 +1083,8 @@
       "session": "Votre session a expiré. Rechargez la page.",
       "unavailable": "Service momentanément indisponible. Réessayez dans quelques minutes.",
       "locked": "Prénom, nom et nationalité ne se modifient plus : identité examinée ou vérifiée.",
-      "forbidden": "Ta fiche est modifiée par ton tuteur légal."
+      "forbidden": "Ta fiche est modifiée par ton tuteur légal.",
+      "childNotFound": "Fiche introuvable ou hors de vos droits."
     },
     "profile": {
       "title": "Mon profil",

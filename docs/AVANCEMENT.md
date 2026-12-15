@@ -1,7 +1,7 @@
 # OZ — Où en est le projet ?
 
 > Check-list tenue à jour à la fin de chaque étape, à transmettre telle quelle à Fabrice Olinga.
-> **Dernière mise à jour : 15 décembre 2026** — étape : 1.7da Espace du tuteur (accueil à compteurs réels, mes enfants, mes données).
+> **Dernière mise à jour : 15 décembre 2026** — étape : 1.7d Espace du tuteur (accueil à compteurs réels, enfants, données, suppression de la fiche d'un enfant).
 
 Légende : ✅ fait et vérifié · 🟡 en cours · ⬜ à faire · ⏸️ bloqué en attente d'une décision
 
@@ -27,7 +27,7 @@ justificatif est validé et que le tuteur a donné son accord (décision du 17 n
 | 2     | 1.19 Ouverture, en un seul bloc :                                       | 🟡   |
 |       | · espace du joueur : sa fiche, ce qu'il montre, export, suppression     | ✅   |
 |       | · espace joueur v3 : recherche, profil modifiable, photos, démo (1.19c) | 🟡   |
-|       | · espace du tuteur : enfants, justificatif, accord                      | 🟡   |
+|       | · espace du tuteur : enfants, justificatif, accord                      | ✅   |
 |       | · back-office réduit : comptes, justificatifs des tuteurs, suspension   | ⬜   |
 |       | · emails essentiels                                                     | ⬜   |
 |       | · fiche d'un mineur publiée après justificatif validé et accord         | ✅   |
@@ -201,3 +201,4 @@ Conformité (données, mineurs, identité) : check-list et décisions C1 à C9 (
 | 2026-11-17 | 1.5ea Textes plus doux, chargement multisport (1.5e en cours)      |
 | 2026-11-18 | 1.5eb Statistiques façon jeu de foot (1.5e en cours)               |
 | 2026-12-15 | 1.7da Espace du tuteur : accueil, enfants, données (1.7d en cours) |
+| 2026-12-15 | 1.7db Espace du tuteur : fiche de l'enfant, suppression (1.7d ✅)  |
