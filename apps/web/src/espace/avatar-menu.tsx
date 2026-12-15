@@ -7,11 +7,18 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { logout } from '../auth/actions';
 import { Link } from '../i18n/navigation';
 
-const LINKS = [
-  ['profile', '/espace/profil'],
-  ['visibility', '/espace/visibilite'],
-  ['settings', '/espace/donnees'],
-] as const;
+const LINKS = {
+  player: [
+    ['profile', '/espace/profil'],
+    ['visibility', '/espace/visibilite'],
+    ['settings', '/espace/donnees'],
+  ],
+  // Espace du tuteur (lot 1.7d) : aucune page joueur.
+  guardian: [
+    ['children', '/tuteur/enfants'],
+    ['settings', '/tuteur/donnees'],
+  ],
+} as const;
 
 const itemClass =
   'flex min-h-11 w-full items-center rounded-lg px-3 text-left text-sm text-oz-text hover:bg-oz-surface-2 focus-visible:bg-oz-surface-2';
@@ -24,8 +31,10 @@ const itemClass =
 export function AvatarMenu({
   initials,
   photoId = null,
+  space = 'player',
 }: {
   readonly initials: string | null;
+  readonly space?: keyof typeof LINKS;
   /** Photo de profil saine (lot 1.19cd), relayée par le site ; sinon les initiales. */
   readonly photoId?: string | null;
 }) {
@@ -38,6 +47,7 @@ export function AvatarMenu({
   const [open, setOpen] = useState(false);
   const [initial, setInitial] = useState<'first' | 'last'>('first');
   const [pending, setPending] = useState(false);
+  const links = LINKS[space];
 
   useEffect(() => {
     if (!open) return;
@@ -147,7 +157,7 @@ export function AvatarMenu({
           data-testid="espace-avatar-menu"
           className="absolute top-full right-0 z-30 mt-2 flex w-56 flex-col gap-0.5 rounded-xl border border-oz-border bg-oz-surface-1 p-1.5 shadow-lg"
         >
-          {LINKS.map(([id, href], index) => (
+          {links.map(([id, href], index) => (
             <Link
               key={id}
               ref={(element: HTMLAnchorElement | null) => {
@@ -168,7 +178,7 @@ export function AvatarMenu({
           <hr className="my-1 border-oz-border" />
           <button
             ref={(element) => {
-              items.current[LINKS.length] = element;
+              items.current[links.length] = element;
             }}
             type="button"
             role="menuitem"

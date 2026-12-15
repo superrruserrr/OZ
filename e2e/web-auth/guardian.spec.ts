@@ -174,6 +174,12 @@ test('E2E n° 2 : mineur → tuteur → justificatif → accord → publication 
     await expect(tutor).toHaveURL(/\/tuteur\/invitation$/);
     await tutor.getByTestId('guardian-invitation-accept').click();
     await expect(tutor).toHaveURL(/\/tuteur$/);
+    // Accueil du tuteur (lot 1.7d) : compteurs réels et étape suivante, dans la coquille à rail.
+    await expect(tutor.getByTestId('guardian-stat-children')).toContainText('1');
+    await expect(tutor.getByTestId('guardian-next-step')).toHaveAttribute('data-step', 'deposit');
+    await audit(tutor);
+    await tutor.getByTestId('tab-children').click();
+    await expect(tutor).toHaveURL(/\/tuteur\/enfants$/);
     await expect(tutor.getByTestId('badge-link-awaiting_documents')).toBeVisible();
     await expect(tutor.getByTestId('guardian-child-ozid')).toHaveCount(0);
     await audit(tutor);
@@ -213,6 +219,8 @@ test('E2E n° 2 : mineur → tuteur → justificatif → accord → publication 
 
     // 6. Le tuteur consent (traitement, puis publication), ré-authentifié.
     await tutor.goto('/tuteur');
+    await expect(tutor.getByTestId('guardian-next-step')).toHaveAttribute('data-step', 'consent');
+    await tutor.goto('/tuteur/enfants');
     await expect(tutor.getByTestId('badge-link-approved')).toBeVisible();
     await expect(tutor.getByTestId('guardian-child-ozid')).toContainText(/OZ-CM-/);
     await tutor.getByTestId('guardian-child-consent').click();
@@ -257,6 +265,9 @@ test('E2E n° 2 : mineur → tuteur → justificatif → accord → publication 
     expect((active[0] as { n: number }).n).toBe(2);
     expect(await published()).toBe(true);
     await tutor.goto('/tuteur');
+    await expect(tutor.getByTestId('guardian-next-step')).toHaveAttribute('data-step', 'done');
+    await expect(tutor.getByTestId('guardian-stat-published')).toContainText('1');
+    await tutor.goto('/tuteur/enfants');
     await expect(tutor.getByTestId('badge-published')).toBeVisible();
 
     // 8. Retrait d'un accord : sans ré-authentification, confirmé.

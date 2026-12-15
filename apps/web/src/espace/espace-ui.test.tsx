@@ -94,4 +94,35 @@ describe('coquille de l’espace (tableau de bord v2)', () => {
     await userEvent.type(input, '{Enter}');
     expect(push).toHaveBeenCalledWith({ pathname: '/recherche' });
   });
+
+  it('espace du tuteur : trois entrées propres, ni recherche ni page joueur', async () => {
+    pathname = '/tuteur/enfants';
+    render(
+      <EspaceShell space="guardian" initials={null}>
+        contenu
+      </EspaceShell>,
+      { wrapper },
+    );
+    const rail = screen.getByTestId('app-shell-rail');
+    const hrefs = within(rail)
+      .getAllByRole('link')
+      .map((link) => link.getAttribute('href'));
+    expect(hrefs).toEqual(
+      expect.arrayContaining(['/tuteur', '/tuteur/enfants', '/tuteur/donnees']),
+    );
+    expect(hrefs.some((href) => href?.startsWith('/espace'))).toBe(false);
+    expect(within(rail).getByTestId('rail-children').getAttribute('aria-current')).toBe('page');
+    expect(screen.queryByRole('search')).toBeNull();
+    expect(screen.getByTestId('espace-logo').getAttribute('href')).toBe('/tuteur');
+    // Avatar neutre, menu sans page joueur.
+    const avatar = screen.getByTestId('espace-avatar');
+    expect(avatar.querySelector('svg')).not.toBeNull();
+    await userEvent.click(avatar);
+    const menu = screen.getByTestId('espace-avatar-menu');
+    for (const link of within(menu)
+      .getAllByRole('menuitem')
+      .filter((item) => item.tagName === 'A')) {
+      expect(link.getAttribute('href')).toMatch(/^\/tuteur\//);
+    }
+  });
 });

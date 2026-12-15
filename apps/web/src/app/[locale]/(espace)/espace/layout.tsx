@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
-import { EspaceShell } from '../../../espace/espace-shell';
-import { listOwnPhotos } from '../../../espace/photo-actions';
-import { readOwnPlayer } from '../../../players/players-api';
+import { EspaceShell } from '../../../../espace/espace-shell';
+import { listOwnPhotos } from '../../../../espace/photo-actions';
+import { readOwnPlayer } from '../../../../players/players-api';
 
 /** Initiales de l'avatar ; rien si la fiche n'est pas lisible (chaque page refait sa garde). */
 async function ownInitials(): Promise<string | null> {

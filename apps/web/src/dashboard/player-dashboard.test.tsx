@@ -3,7 +3,6 @@ import { NextIntlClientProvider } from 'next-intl';
 import type { AnchorHTMLAttributes, ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import fr from '../../messages/fr.json';
-import { GuardianComingSoon } from './guardian-coming-soon';
 import { PlayerDashboard } from './player-dashboard';
 
 vi.mock('../i18n/navigation', () => ({
@@ -87,19 +86,6 @@ describe('tableau de bord du joueur, maquette v2 (lots 1.5ec et 1.19b)', () => {
       for (const link of within(block).queryAllByRole('link')) {
         expect(link.getAttribute('href')).toMatch(/^\/espace\//);
       }
-    }
-  });
-});
-
-describe('espace du tuteur : fonctions à venir (lot 1.5ec, E2)', () => {
-  it('quatre cartes désactivées, sans lien ni chiffre', () => {
-    render(<GuardianComingSoon />, { wrapper });
-    const soon = screen.getByRole('region', { name: 'Bientôt disponible' });
-    const cards = within(soon).getAllByRole('listitem');
-    expect(cards).toHaveLength(4);
-    for (const card of cards) {
-      expect(card.getAttribute('aria-disabled')).toBe('true');
-      expect(within(card).queryByRole('link')).toBeNull();
     }
   });
 });
