@@ -797,7 +797,8 @@
       },
       "deposit": "Déposer le justificatif",
       "consent": "Gérer mes accords",
-      "publishHint": "La fiche sera publiée quand vous aurez donné l’accord de publication."
+      "publishHint": "La fiche sera publiée quand vous aurez donné l’accord de publication.",
+      "kicker": "Espace tuteur"
     },
     "link": {
       "title": "Justificatif de lien",
@@ -865,6 +866,46 @@
       "fileSize": "Le fichier dépasse 10 Mo ou est vide.",
       "fileType": "Seuls les fichiers PDF, JPEG, PNG et WebP sont acceptés.",
       "uploadFailed": "L’envoi du fichier a échoué. Réessayez."
+    },
+    "dashboard": {
+      "statsLabel": "Vos enfants en chiffres",
+      "stats": {
+        "children": "{count, plural, one {enfant rattaché} other {enfants rattachés}}",
+        "pending": "{count, plural, one {justificatif à déposer ou en examen} other {justificatifs à déposer ou en examen}}",
+        "published": "{count, plural, one {fiche publiée} other {fiches publiées}}"
+      },
+      "nextTitle": "Prochaine étape",
+      "steps": {
+        "deposit": {
+          "text": "Déposez le justificatif de votre lien avec l’enfant.",
+          "action": "Déposer le justificatif"
+        },
+        "redeposit": {
+          "text": "Le justificatif a été refusé : déposez-en un nouveau.",
+          "action": "Déposer un nouveau justificatif"
+        },
+        "review": {
+          "text": "OZ examine votre justificatif. Vous serez prévenu par email."
+        },
+        "consent": {
+          "text": "Lien validé par OZ : donnez votre accord pour publier la fiche.",
+          "action": "Donner mon accord"
+        },
+        "done": {
+          "text": "Fiche publiée. Rien à faire pour l’instant."
+        }
+      }
+    },
+    "children": {
+      "title": "Mes enfants",
+      "lead": "L’état du lien, la publication et vos accords pour chaque enfant rattaché."
+    },
+    "data": {
+      "title": "Mes données",
+      "lead": "Exportez vos données ou supprimez votre compte de tuteur.",
+      "unavailable": "Suivi momentanément illisible. Réessayez dans quelques minutes.",
+      "exportLead": "Vous recevez une archive de toutes vos données, avec les fiches des enfants dont le lien est validé par OZ. Une demande par 24 heures ; l’archive reste disponible 7 jours.",
+      "deletionLead": "Votre compte de tuteur est supprimé 30 jours après la demande ; vous pouvez annuler d’ici là. Les fiches de vos enfants ne sont pas supprimées par cette demande."
     }
   },
   "dashboard": {
@@ -878,27 +919,6 @@
       "contact": "Contact"
     },
     "soonBadge": "Bientôt",
-    "guardian": {
-      "soonTitle": "Bientôt disponible",
-      "soon": {
-        "notifications": {
-          "title": "Notifications",
-          "text": "Être prévenu de chaque demande qui concerne votre enfant."
-        },
-        "documents": {
-          "title": "Documents",
-          "text": "Retrouver les justificatifs et accords envoyés."
-        },
-        "export": {
-          "title": "Export des données",
-          "text": "Télécharger les données de votre enfant."
-        },
-        "messages": {
-          "title": "Messages",
-          "text": "Échanger avec les organisations, toujours en copie."
-        }
-      }
-    },
     "unavailable": "Ton tableau de bord ne peut pas être affiché pour le moment. Recharge la page dans quelques minutes.",
     "viewProfile": "Voir ma fiche",
     "aptitudes": {
@@ -976,7 +996,8 @@
       "sloganAccent": "Atteins tes objectifs.",
       "settings": "Paramètres",
       "account": "Mon compte",
-      "logout": "Se déconnecter"
+      "logout": "Se déconnecter",
+      "children": "Mes enfants"
     },
     "home": {
       "unavailable": "Votre fiche est momentanément illisible. Réessayez dans quelques minutes.",

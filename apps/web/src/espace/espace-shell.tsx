@@ -65,6 +65,13 @@ const ICONS = {
       <path d="m20 20-4-4" />
     </svg>
   ),
+  children: (
+    <svg {...stroke} aria-hidden="true">
+      <circle cx="9" cy="8" r="3.5" />
+      <circle cx="17" cy="10" r="2.5" />
+      <path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5M15 15.2c2.6-.4 5 1.2 6 4.3" />
+    </svg>
+  ),
   bell: (
     <svg {...stroke} aria-hidden="true">
       <path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4" />
@@ -87,8 +94,28 @@ const SETTINGS = [
   ['settings', '/espace/donnees'],
 ] as const;
 
+/** Espace du tuteur (lot 1.7d, T1) : trois entrées, toutes au rail et aux onglets du bas. */
+const GUARDIAN_MAIN = [
+  ['home', '/tuteur'],
+  ['children', '/tuteur/enfants'],
+  ['settings', '/tuteur/donnees'],
+] as const;
+
 export const ESPACE_ITEMS = [...MAIN, ...SETTINGS] as const;
-type EspaceItemId = (typeof ESPACE_ITEMS)[number][0];
+type EspaceItem = readonly [(typeof ESPACE_ITEMS)[number][0] | 'children', string];
+export type EspaceSpace = 'player' | 'guardian';
+
+const SPACES: Record<
+  EspaceSpace,
+  {
+    readonly home: string;
+    readonly main: readonly EspaceItem[];
+    readonly secondary: readonly EspaceItem[];
+  }
+> = {
+  player: { home: '/espace', main: MAIN, secondary: SETTINGS },
+  guardian: { home: '/tuteur', main: GUARDIAN_MAIN, secondary: [] },
+};
 
 /**
  * Recherche de joueurs (lot 1.19c, U0) : relais vers l'annuaire `/recherche`, qui interroge
@@ -152,41 +179,37 @@ export function EspaceShell({
   children,
   initials,
   photoId = null,
+  space = 'player',
 }: {
   readonly children: ReactNode;
   readonly initials: string | null;
   readonly photoId?: string | null;
+  /** Joueur (défaut) ou tuteur (lot 1.7d) : entrées, accueil et recherche propres à chacun. */
+  readonly space?: EspaceSpace;
 }) {
   const t = useTranslations('espace.nav');
   const nav = useTranslations('nav');
   const pathname = usePathname();
-  const labels = Object.fromEntries(ESPACE_ITEMS.map(([id]) => [id, t(id)])) as Record<
-    EspaceItemId,
-    string
-  >;
+  const config = SPACES[space];
+  const all = [...config.main, ...config.secondary];
   const active =
-    [...ESPACE_ITEMS]
-      .filter(([, href]) => href !== '/espace')
+    all
+      .filter(([, href]) => href !== config.home)
       .find(([, href]) => pathname === href || pathname.startsWith(`${href}/`))?.[0] ?? 'home';
-  const item = ([id, href]: (typeof ESPACE_ITEMS)[number]) => ({
-    id,
-    label: labels[id],
-    href,
-    icon: ICONS[id],
-  });
+  const item = ([id, href]: EspaceItem) => ({ id, label: t(id), href, icon: ICONS[id] });
   return (
     <AppShell
       skipLabel={nav('skip')}
       header={
         <>
           <Link
-            href="/espace"
+            href={config.home}
             data-testid="espace-logo"
             className="inline-flex min-h-11 items-center lg:hidden"
           >
             <Logo alt={t('label')} className="h-9" />
           </Link>
-          <PlayerSearch />
+          {space === 'player' ? <PlayerSearch /> : null}
           {/* 320 px : logo, langue et avatar tiennent sur une ligne (audit EX-T22). */}
           <div className="ml-auto flex items-center gap-1 sm:gap-2">
             <LocaleSwitcher />
@@ -200,20 +223,23 @@ export function EspaceShell({
             >
               {ICONS.bell}
             </span>
-            <AvatarMenu initials={initials} photoId={photoId} />
+            <AvatarMenu initials={initials} photoId={photoId} space={space} />
           </div>
         </>
       }
       railHeader={
-        <Link href="/espace" className="inline-flex min-h-11 items-center">
+        <Link href={config.home} className="inline-flex min-h-11 items-center">
           <Logo alt={t('label')} className="h-9" />
         </Link>
       }
       nav={{
         label: t('label'),
         sectionLabel: t('label'),
-        items: MAIN.map(item),
-        secondary: { label: t('settingsSection'), items: SETTINGS.map(item) },
+        items: config.main.map(item),
+        secondary:
+          config.secondary.length > 0
+            ? { label: t('settingsSection'), items: config.secondary.map(item) }
+            : undefined,
         activeId: active,
         linkComponent: Link,
       }}

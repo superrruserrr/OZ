@@ -16,7 +16,14 @@ import { call, EspaceError, ReauthForm } from './espace-ui';
 const day = { dateStyle: 'long' } as const;
 
 /** Export des données (EX-118 n° 2) : suivi, demande ré-authentifiée, archive par URL signée. */
-export function ExportPanel({ initial }: { readonly initial: DataExportOutput | null }) {
+export function ExportPanel({
+  initial,
+  lead,
+}: {
+  readonly initial: DataExportOutput | null;
+  /** Texte d'introduction propre à l'espace (tuteur, lot 1.7d) ; sinon celui du joueur. */
+  readonly lead?: string;
+}) {
   const t = useTranslations('espace.data.export');
   const format = useFormatter();
   const [latest, setLatest] = useState(initial);
@@ -30,7 +37,7 @@ export function ExportPanel({ initial }: { readonly initial: DataExportOutput | 
       data-testid="espace-export"
     >
       <h2 className="text-xl font-medium">{t('title')}</h2>
-      <p className="text-oz-text-muted">{t('lead')}</p>
+      <p className="text-oz-text-muted">{lead ?? t('lead')}</p>
       {latest === null ? null : (
         <p className="flex flex-wrap items-center gap-2 text-sm">
           <Badge tone="neutral" status={`export-${latest.status}`}>
@@ -83,7 +90,14 @@ export function ExportPanel({ initial }: { readonly initial: DataExportOutput | 
 }
 
 /** Suppression du compte (EX-118 n° 3) : 30 jours pour annuler, OZ ID réservé à vie. */
-export function DeletionPanel({ initial }: { readonly initial: AccountDeletionOutput | null }) {
+export function DeletionPanel({
+  initial,
+  lead,
+}: {
+  readonly initial: AccountDeletionOutput | null;
+  /** Texte d'introduction propre à l'espace (tuteur, lot 1.7d) ; sinon celui du joueur. */
+  readonly lead?: string;
+}) {
   const t = useTranslations('espace.data.deletion');
   const format = useFormatter();
   const [pending, setPending] = useState(initial);
@@ -97,7 +111,7 @@ export function DeletionPanel({ initial }: { readonly initial: AccountDeletionOu
       data-testid="espace-deletion"
     >
       <h2 className="text-xl font-medium">{t('title')}</h2>
-      <p className="text-oz-text-muted">{t('lead')}</p>
+      <p className="text-oz-text-muted">{lead ?? t('lead')}</p>
       <EspaceError failure={failure} testId="espace-deletion-error" />
       <div aria-live="polite">
         {notice ? <Callout testId="espace-deletion-cancelled">{t('cancelled')}</Callout> : null}

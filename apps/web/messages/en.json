@@ -797,7 +797,8 @@
       },
       "deposit": "Upload the proof",
       "consent": "Manage my consents",
-      "publishHint": "The profile will be published once you give your publication consent."
+      "publishHint": "The profile will be published once you give your publication consent.",
+      "kicker": "Guardian space"
     },
     "link": {
       "title": "Proof of relationship",
@@ -865,6 +866,46 @@
       "fileSize": "The file is over 10 MB or empty.",
       "fileType": "Only PDF, JPEG, PNG and WebP files are accepted.",
       "uploadFailed": "The upload failed. Try again."
+    },
+    "dashboard": {
+      "statsLabel": "Your children at a glance",
+      "stats": {
+        "children": "{count, plural, one {linked child} other {linked children}}",
+        "pending": "{count, plural, one {proof to upload or under review} other {proofs to upload or under review}}",
+        "published": "{count, plural, one {published profile} other {published profiles}}"
+      },
+      "nextTitle": "Next step",
+      "steps": {
+        "deposit": {
+          "text": "Upload proof of your relationship with the child.",
+          "action": "Upload proof"
+        },
+        "redeposit": {
+          "text": "The proof was rejected: please upload a new one.",
+          "action": "Upload new proof"
+        },
+        "review": {
+          "text": "OZ is reviewing your proof. You will be notified by email."
+        },
+        "consent": {
+          "text": "Link approved by OZ: give your consent to publish the profile.",
+          "action": "Give my consent"
+        },
+        "done": {
+          "text": "Profile published. Nothing to do for now."
+        }
+      }
+    },
+    "children": {
+      "title": "My children",
+      "lead": "Link status, publication and your consents for each linked child."
+    },
+    "data": {
+      "title": "My data",
+      "lead": "Export your data or delete your guardian account.",
+      "unavailable": "Status temporarily unreadable. Please try again in a few minutes.",
+      "exportLead": "You receive an archive of all your data, including the profiles of children whose link OZ has approved. One request per 24 hours; the archive stays available for 7 days.",
+      "deletionLead": "Your guardian account is deleted 30 days after the request; you can cancel until then. Your children’s profiles are not deleted by this request."
     }
   },
   "dashboard": {
@@ -878,27 +919,6 @@
       "contact": "Contact"
     },
     "soonBadge": "Soon",
-    "guardian": {
-      "soonTitle": "Coming soon",
-      "soon": {
-        "notifications": {
-          "title": "Notifications",
-          "text": "Be told about every request that concerns your child."
-        },
-        "documents": {
-          "title": "Documents",
-          "text": "Find the proofs and consents you sent."
-        },
-        "export": {
-          "title": "Data export",
-          "text": "Download your child’s data."
-        },
-        "messages": {
-          "title": "Messages",
-          "text": "Talk with organisations, always copied in."
-        }
-      }
-    },
     "unavailable": "Your dashboard cannot be shown right now. Reload the page in a few minutes.",
     "viewProfile": "View my profile",
     "aptitudes": {
@@ -976,7 +996,8 @@
       "sloganAccent": "Reach your goals.",
       "settings": "Settings",
       "account": "My account",
-      "logout": "Sign out"
+      "logout": "Sign out",
+      "children": "My children"
     },
     "home": {
       "unavailable": "Your profile can’t be read right now. Try again in a few minutes.",
