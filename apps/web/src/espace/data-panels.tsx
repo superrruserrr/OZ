@@ -129,12 +129,7 @@ export function DeletionPanel({
           <Callout testId="espace-deletion-pending">
             {t('pending', { date: format.dateTime(new Date(pending.scheduledFor), day) })}
             {/* Le tuteur garde ses sessions : seule la suppression de son propre compte les ferme. */}
-            {child ? null : (
-              <>
-                {' '}
-                {t('signedOut')}
-              </>
-            )}
+            {child ? null : <> {t('signedOut')}</>}
           </Callout>
           <Button
             type="button"
