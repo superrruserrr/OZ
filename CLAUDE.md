@@ -1,5 +1,7 @@
 # Projet OZ
 
+Registre des chantiers et des sessions : `CHANTIERS/SUPERVISION.md` (superviseur CH00, pilotes CH01-CH06, autonomie, protocole de reprise). Le lire en premier.
+
 Document maître : `docs/PLAN.md` (référence OZ-PETF-2026-001). Il fait foi sur tout arbitrage technique, l'ordre des phases et la stratégie Git.
 
 Références produit :
