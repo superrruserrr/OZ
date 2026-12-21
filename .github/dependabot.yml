@@ -20,9 +20,12 @@ updates:
         update-types: ['version-update:semver-major']
       - dependency-name: '@types/node'
         update-types: ['version-update:semver-major']
+    # Mineures et correctifs groupés ; chaque majeure arrive dans sa propre PR (PR #105 : Storybook 11,
+    # jsdom 31 et @hookform/resolvers 7 mêlés à 54 montées sûres bloquaient tout le groupe).
     groups:
       npm:
         patterns: ['*']
+        update-types: ['minor', 'patch']
 
   - package-ecosystem: github-actions
     directory: /

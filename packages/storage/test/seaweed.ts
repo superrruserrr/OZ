@@ -3,7 +3,7 @@ import { GenericContainer, Wait, type StartedTestContainer } from 'testcontainer
 import type { StorageConfig } from '../src/index.js';
 
 // Même image que infra/docker/compose.dev.yml (SeaweedFS remplace MinIO).
-export const SEAWEED_IMAGE = 'chrislusf/seaweedfs:4.50';
+export const SEAWEED_IMAGE = 'chrislusf/seaweedfs:4.54';
 
 export interface TestStorage {
   readonly config: StorageConfig;

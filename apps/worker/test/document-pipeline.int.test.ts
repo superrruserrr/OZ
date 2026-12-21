@@ -29,8 +29,8 @@ import { buildPdf, eicar } from './fixtures.js';
 
 // Mêmes images que infra/docker/compose.dev.yml.
 const POSTGRES_IMAGE = 'postgres:16.15-alpine';
-const REDIS_IMAGE = 'redis:7.4.11-alpine';
-const SEAWEEDFS_IMAGE = 'chrislusf/seaweedfs:4.50';
+const REDIS_IMAGE = 'redis:7.4.12-alpine';
+const SEAWEEDFS_IMAGE = 'chrislusf/seaweedfs:4.54';
 const CLAMAV_IMAGE = 'clamav/clamav:1.5.4-debian13-slim';
 
 const run = promisify(execFile);

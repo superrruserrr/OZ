@@ -4,9 +4,9 @@ import { GenericContainer, Wait, type StartedTestContainer } from 'testcontainer
 
 // Mêmes images que infra/docker/compose.dev.yml (parité développement / tests).
 export const POSTGRES_IMAGE = 'postgres:16.15-alpine';
-export const REDIS_IMAGE = 'redis:7.4.11-alpine';
-export const SEAWEEDFS_IMAGE = 'chrislusf/seaweedfs:4.50';
-export const MAILPIT_IMAGE = 'axllent/mailpit:v1.32.0';
+export const REDIS_IMAGE = 'redis:7.4.12-alpine';
+export const SEAWEEDFS_IMAGE = 'chrislusf/seaweedfs:4.54';
+export const MAILPIT_IMAGE = 'axllent/mailpit:v1.34.0';
 
 export interface TestServices {
   readonly env: Record<string, string>;

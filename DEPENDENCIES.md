@@ -179,10 +179,10 @@ Environnement local uniquement (`infra/docker/compose.dev.yml`) ; aucune donnée
 | Image | Version | Licence | Rôle | Alternative envisagée | Ajouté |
 |---|---|---|---|---|---|
 | `postgres` | 16.15-alpine (majeure à confirmer avec Scaleway, TD-009) | PostgreSQL License | Base de données (TD-002) | — | 0.2 |
-| `redis` | 7.4.11-alpine | RSALv2 / SSPLv1 (depuis 7.4) | Cache, sessions, files BullMQ | Valkey (BSD-3) : à évaluer pour la recette et la production au lot 0.8 | 0.2 |
-| `chrislusf/seaweedfs` | 4.50 | Apache-2.0 | Stockage compatible S3 (TD-010) | MinIO, prévu au plan : image officielle retirée en octobre 2025, dépôt archivé ; Garage (AGPL-3.0) : pas de versioning | 0.2 |
+| `redis` | 7.4.12-alpine | RSALv2 / SSPLv1 (depuis 7.4) | Cache, sessions, files BullMQ | Valkey (BSD-3) : à évaluer pour la recette et la production au lot 0.8 | 0.2 |
+| `chrislusf/seaweedfs` | 4.54 | Apache-2.0 | Stockage compatible S3 (TD-010) | MinIO, prévu au plan : image officielle retirée en octobre 2025, dépôt archivé ; Garage (AGPL-3.0) : pas de versioning | 0.2 |
 | `clamav/clamav` | 1.5.4-debian13-slim | GPL-2.0 | Antivirus des fichiers téléversés | Variante Alpine : pas d'arm64 | 0.2 |
-| `axllent/mailpit` | v1.32.0 | MIT | Capture des emails en local | MailHog : non maintenu | 0.2 |
+| `axllent/mailpit` | v1.34.0 | MIT | Capture des emails en local | MailHog : non maintenu | 0.2 |
 
 ## Images de base des applications — lot 0.8a
 
