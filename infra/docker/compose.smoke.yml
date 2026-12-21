@@ -27,7 +27,7 @@ services:
       retries: 30
 
   s3:
-    image: chrislusf/seaweedfs:4.54
+    image: chrislusf/seaweedfs:4.56
     environment: *s3-credentials
     entrypoint: ['/bin/sh', '-c']
     command:
@@ -42,7 +42,7 @@ services:
 
   # Bucket créé une fois le maître SeaweedFS prêt (il peut refuser les premières secondes).
   s3-init:
-    image: chrislusf/seaweedfs:4.54
+    image: chrislusf/seaweedfs:4.56
     depends_on:
       s3:
         condition: service_healthy
