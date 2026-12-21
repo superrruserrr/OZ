@@ -26,15 +26,30 @@ Lot 1.19c (espace joueur v3 : recherche, profil modifiable, photos, démo locale
 
 ## File de tâches
 
-1. Audit responsive de toutes les pages livrées (1280, 768, 375, 320 px) avec `read_page` et captures réduites ; liste des défauts par page.
-2. Propositions d'amélioration du design (courtes, chiffrées en lots) → section « En attente du fondateur ».
-3. Corriger les défauts responsive objectifs (débordements, tailles tactiles, grilles cassées) : un lot `1.19ci`, PR vers `develop`.
-4. Finir 1.19c dans `docs/AVANCEMENT.md` (passer la ligne v3 à ✅ quand tout est fusionné).
+1. ~~Audit responsive (1280, 768, 375, 320 px)~~ fait le 2026-12-21 : pages publiques, authentification, espace joueur, annuaire, fiche.
+2. ~~Propositions de design~~ prêtes ci-dessous (« En attente du fondateur »).
+3. Lot `1.19ci` : PR 109 (contact stylé, onglets courts, annuaire à 320 px, fiche empilée au téléphone, titre du terrain) — fusionner après 6 jobs verts.
+4. ~~`docs/AVANCEMENT.md`~~ : ligne 1.19c passée à ✅ dans la PR 109.
+5. Après le lot : passer la main à une session neuve (celle-ci est longue).
 
 ## En attente du fondateur
 
-- Choix parmi les propositions de refonte design (à préparer en tâche 2).
+Propositions de refonte, à choisir (aucune n'est codée). Taille indicative en lots d'une PR ≤ 800 lignes.
+
+| #   | Proposition                                                                                                                         | Pourquoi                                                                                                              | Taille          |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------- |
+| P1  | En-tête téléphone : sélecteur Français/English déplacé dans le menu de l'avatar ; loupe de recherche à la place                     | L'en-tête de 375 px est occupé à moitié par la langue ; la recherche (décision 1) n'est visible qu'à partir de 768 px | 1 lot           |
+| P2  | Accueil de l'espace : carte « profil » en tête, compacte (photo, nom, pourcentage, un bouton), le reste en deux colonnes dès 768 px | Au téléphone, 8 cartes pleine largeur à la suite (≈ 3 écrans de 812 px) ; 3 d'entre elles sont « Bientôt »            | 1 lot           |
+| P3  | Masquer au téléphone les cartes « Bientôt » (activités, statistiques, vidéos) derrière une seule ligne « À venir »                  | Elles n'apportent rien aujourd'hui et repoussent l'essentiel                                                          | ½ lot (avec P2) |
+| P4  | Onglets de la fiche joueur : fondu sur le bord droit et flèche quand la liste dépasse                                               | « Mesures » est coupé à 375 px sans indice qu'on peut faire défiler                                                   | ½ lot           |
+| P5  | Galerie « Mes photos » : actions dans un menu « ⋯ » par photo (Photo de profil, Retirer)                                            | Les deux boutons côte à côte passent sur deux lignes à 375 px                                                         | ½ lot           |
+| P6  | Annuaire au téléphone : filtres repliés dans un bouton « Filtres (n) », résultats tout de suite visibles                            | Le formulaire prend le premier écran entier                                                                           | 1 lot           |
+| P7  | Typographie : une échelle unique (titres 28/22/18, texte 16, légendes 13) appliquée aux pages de l'espace, de l'annuaire et du site | Titres de même niveau de tailles différentes d'une page à l'autre (à mesurer page par page avant le lot)              | 1 lot           |
+| P8  | Contrastes : vérifier les textes « muted » et « label » sur les cartes (`surface-1/2`) au seuil AA, ajuster les jetons              | Légendes grises peu lisibles sur fond sombre à l'œil ; non mesuré à ce jour                                           | ½ lot           |
+
+Ordre conseillé : P1 + P4 (gain immédiat, petit), puis P2 + P3, puis P6, P7, P8.
 
 ## Journal
 
 - 2026-12-20 : chantier créé par le superviseur.
+- 2026-12-21 : audit responsive par Playwright (débordement, cibles < 24 px, texte coupé) aux 4 largeurs ; 5 défauts objectifs corrigés en PR 109 (lot 1.19ci) ; 8 propositions de design en attente du fondateur. PR Dependabot transférées à CH04.
