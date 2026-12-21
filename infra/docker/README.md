@@ -18,9 +18,9 @@ Prérequis : Docker Desktop lancé, au moins 4 Go de mémoire allouée (ClamAV �
 | Service    | Image                               | Port local              | Usage                                                                                   |
 | ---------- | ----------------------------------- | ----------------------- | --------------------------------------------------------------------------------------- |
 | `postgres` | `postgres:16.15-alpine`             | 5432                    | Base de données. **Version majeure à aligner sur Scaleway Managed PostgreSQL (TD-009)** |
-| `redis`    | `redis:7.4.11-alpine`               | 6379                    | Cache, sessions, files BullMQ                                                           |
-| `s3`       | `chrislusf/seaweedfs:4.50`          | 8333                    | Stockage compatible S3 (remplace MinIO, dont l'image officielle a été retirée)          |
+| `redis`    | `redis:7.4.12-alpine`               | 6379                    | Cache, sessions, files BullMQ                                                           |
+| `s3`       | `chrislusf/seaweedfs:4.54`          | 8333                    | Stockage compatible S3 (remplace MinIO, dont l'image officielle a été retirée)          |
 | `clamav`   | `clamav/clamav:1.5.4-debian13-slim` | 3310                    | Antivirus ; le premier démarrage télécharge les signatures (jusqu'à quelques minutes)   |
-| `mailpit`  | `axllent/mailpit:v1.32.0`           | 1025 (SMTP), 8025 (web) | Capture des emails : http://localhost:8025                                              |
+| `mailpit`  | `axllent/mailpit:v1.34.0`           | 1025 (SMTP), 8025 (web) | Capture des emails : http://localhost:8025                                              |
 
 Les ports se changent dans `.env` (`POSTGRES_PORT`, `REDIS_PORT`, `S3_PORT`, `CLAMAV_PORT`, `SMTP_PORT`, `MAILPIT_UI_PORT`).

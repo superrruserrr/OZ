@@ -20,7 +20,7 @@ import {
 // worker sous le rôle `oz_worker`, ancres dans un bucket SeaweedFS verrouillé en COMPLIANCE.
 
 const POSTGRES_IMAGE = 'postgres:16.15-alpine';
-const SEAWEEDFS_IMAGE = 'chrislusf/seaweedfs:4.50';
+const SEAWEEDFS_IMAGE = 'chrislusf/seaweedfs:4.54';
 const run = promisify(execFile);
 const MIGRATE = new URL('../../../packages/db/dist/cli/migrate.js', import.meta.url).pathname;
 const BUCKET = 'oz-audit-anchors';
