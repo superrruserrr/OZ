@@ -303,7 +303,7 @@ export default async function PlayerPage({ params, searchParams }: Props) {
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 -right-24 size-64 rounded-full bg-radial from-oz-primary/15 to-transparent to-70%"
         />
-        <div className="relative flex flex-wrap items-center gap-5">
+        <div className="relative flex flex-col items-start gap-5 sm:flex-row sm:items-center">
           <PlayerAvatar
             firstName={player.firstName}
             lastName={player.lastName}

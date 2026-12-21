@@ -196,7 +196,13 @@ export function EspaceShell({
     all
       .filter(([, href]) => href !== config.home)
       .find(([, href]) => pathname === href || pathname.startsWith(`${href}/`))?.[0] ?? 'home';
-  const item = ([id, href]: EspaceItem) => ({ id, label: t(id), href, icon: ICONS[id] });
+  const item = ([id, href]: EspaceItem) => ({
+    id,
+    label: t(id),
+    shortLabel: t.has(`short.${id}`) ? t(`short.${id}`) : undefined,
+    href,
+    icon: ICONS[id],
+  });
   return (
     <AppShell
       skipLabel={nav('skip')}

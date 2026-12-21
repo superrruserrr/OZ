@@ -7,6 +7,8 @@ export interface TabItem {
   /** Identifiant stable ; `data-testid="tab-{id}"`. */
   id: string;
   label: string;
+  /** Libellé court des onglets du bas (« Perfs ») ; le rail garde `label`. */
+  shortLabel?: string | undefined;
   href: string;
   icon?: ReactNode | undefined;
   /** Pastille de compteur (non lus), plafonnée à « 99+ ». */
@@ -87,7 +89,7 @@ export function TabBar({
                     {item.icon}
                   </span>
                 ) : null}
-                <span className="max-w-full truncate">{item.label}</span>
+                <span className="max-w-full truncate">{item.shortLabel ?? item.label}</span>
                 {count && countLabel ? (
                   <span className="sr-only">, {countLabel(count)}</span>
                 ) : null}

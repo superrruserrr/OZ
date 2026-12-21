@@ -281,7 +281,7 @@ export function PitchPositions({
         <circle cx={px} cy={py} r="4.2" className="fill-oz-primary" />
       </svg>
       <figcaption className="min-w-0 flex-1">
-        <p className="mb-2 text-xs font-medium tracking-[0.08em] text-oz-text-label uppercase">
+        <p className="mb-2 text-xs font-medium tracking-[0.08em] wrap-anywhere text-oz-text-label uppercase">
           {title}
         </p>
         <ul className="flex flex-col gap-1 text-sm text-oz-text">
