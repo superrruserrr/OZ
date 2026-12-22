@@ -16,14 +16,14 @@
     "test": "vitest run"
   },
   "devDependencies": {
-    "@types/node": "^24.19.2",
-    "fast-check": "^4.10.2",
+    "@types/node": "^24.19.4",
+    "fast-check": "^4.11.0",
     "typescript": "catalog:"
   },
   "dependencies": {
-    "@casl/ability": "7.0.2",
+    "@casl/ability": "7.1.4",
     "@node-rs/argon2": "^2.2.2",
-    "jose": "^6.2.12",
+    "jose": "^6.3.0",
     "otplib": "^13.6.0"
   }
 }
