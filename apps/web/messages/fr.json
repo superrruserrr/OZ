@@ -1013,7 +1013,12 @@
       "settings": "Paramètres",
       "account": "Mon compte",
       "logout": "Se déconnecter",
-      "children": "Mes enfants"
+      "children": "Mes enfants",
+      "short": {
+        "profile": "Profil",
+        "performances": "Perfs",
+        "videos": "Vidéos"
+      }
     },
     "home": {
       "unavailable": "Votre fiche est momentanément illisible. Réessayez dans quelques minutes.",

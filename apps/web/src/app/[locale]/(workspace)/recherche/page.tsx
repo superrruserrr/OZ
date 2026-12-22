@@ -169,7 +169,7 @@ export default async function SearchPage({
               <p className="mt-1 text-sm text-oz-text-muted">{t('emptyHint')}</p>
             </div>
           ) : (
-            <ul className="grid gap-3 md:grid-cols-2">
+            <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
               {result.data.items.map((player) => (
                 <li key={player.ozId ?? player.id}>
                   <PlayerCard

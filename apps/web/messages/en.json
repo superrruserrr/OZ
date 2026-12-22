@@ -1013,7 +1013,12 @@
       "settings": "Settings",
       "account": "My account",
       "logout": "Sign out",
-      "children": "My children"
+      "children": "My children",
+      "short": {
+        "profile": "Profile",
+        "performances": "Stats",
+        "videos": "Videos"
+      }
     },
     "home": {
       "unavailable": "Your profile can’t be read right now. Try again in a few minutes.",
