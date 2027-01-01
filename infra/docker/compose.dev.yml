@@ -7,7 +7,7 @@ name: oz-dev
 services:
   postgres:
     # Version majeure alignée sur Scaleway Managed PostgreSQL (TD-009) — à confirmer, voir README
-    image: postgres:16.15-alpine
+    image: postgres:16.16-alpine
     environment:
       POSTGRES_USER: ${POSTGRES_USER:?définir POSTGRES_USER dans .env}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?définir POSTGRES_PASSWORD dans .env}
@@ -39,7 +39,7 @@ services:
 
   s3:
     # SeaweedFS remplace MinIO (image officielle MinIO retirée en 2025) : API S3, URL signées
-    image: chrislusf/seaweedfs:4.54
+    image: chrislusf/seaweedfs:4.58
     environment:
       S3_ACCESS_KEY: ${S3_ACCESS_KEY:?définir S3_ACCESS_KEY dans .env}
       S3_SECRET_KEY: ${S3_SECRET_KEY:?définir S3_SECRET_KEY dans .env}
@@ -92,7 +92,7 @@ services:
     restart: unless-stopped
 
   mailpit:
-    image: axllent/mailpit:v1.34.0
+    image: axllent/mailpit:v1.35.1
     environment:
       MP_DATABASE: /data/mailpit.db
     ports:
